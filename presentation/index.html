@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابة الزمن · العرض</title>
+<link rel="icon" href="img/art/met-16-1-3-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+:root{--bg:#0d0a08;--ink:#f5ebdd;--mute:#b5a893;--gold:#e8cc8d;--gold2:#c5a15b;--lapis:#2f5d8a;--turq:#4fb3b0;--carn:#c0532f;--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+#dust{position:fixed;inset:0;z-index:0;pointer-events:none}
+#view{position:fixed;inset:0;z-index:1;overflow:hidden}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;perspective:2200px;transform-origin:center}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;transform-style:preserve-3d;backface-visibility:hidden;background:radial-gradient(80% 90% at 70% 30%,#2a2017,#0d0a08 72%)}
+.slide.on{visibility:visible}
+h1,h2,h3,.kufi{font-family:"Reem Kufi",sans-serif;font-weight:700;line-height:1.1}
+.latin{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;color:var(--gold2)}
+.pad{position:absolute;inset:90px 120px}
+.eyebrow{font-size:30px;color:var(--gold2);font-family:"Reem Kufi";margin-bottom:18px}
+h2{font-size:96px;color:var(--gold)}
+p.big{font-size:40px;line-height:1.6;color:var(--ink)}
+.mute{color:var(--mute)}
+.gold{color:var(--gold)}
+.bg{position:absolute;inset:-4%;background-size:cover;background-position:center}
+.slide.on .bg.kb{animation:kb 16s ease-out both}
+@keyframes kb{from{transform:scale(1.18) translate(2%,1%)}to{transform:scale(1) translate(0,0)}}
+.shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(13,10,8,.95) 0%,rgba(13,10,8,.75) 40%,rgba(13,10,8,.1) 75%)}
+.shade.b{background:linear-gradient(0deg,rgba(13,10,8,.96) 5%,rgba(13,10,8,.2) 60%,rgba(13,10,8,.4))}
+
+/* entrance animations (start after the slide transition) */
+.a{opacity:0}
+.slide.on .a{animation:var(--an,up) 1s var(--ease) both;animation-delay:calc(.75s + var(--d,0s))}
+@keyframes up{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes flipin{from{opacity:0;transform:perspective(1200px) rotateY(-95deg)}to{opacity:1;transform:none}}
+@keyframes flipx{from{opacity:0;transform:perspective(1200px) rotateX(90deg)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-160px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+@keyframes blur{from{opacity:0;filter:blur(30px);transform:scale(1.3)}to{opacity:1;filter:none;transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-300px) rotate(-12deg)}60%{opacity:1;transform:translateY(20px) rotate(3deg)}100%{opacity:1;transform:none}}
+.zoom{--an:zoom}.flip{--an:flipin}.flipx{--an:flipx}.left{--an:left}.right{--an:right}.blurin{--an:blur}.drop{--an:drop}
+
+/* 1 · title with opening gate */
+.gate{position:absolute;inset:0;display:flex;direction:ltr;perspective:1800px;z-index:3;pointer-events:none}
+.door{flex:1;background:repeating-linear-gradient(90deg,#3d2c1c 0 6px,#47331f 6px 60px),linear-gradient(#4a3520,#2b1f14);border:6px solid #8a6a3a;position:relative;box-shadow:inset 0 0 120px #000}
+.door::after{content:"𓋹  𓂀  𓋹";position:absolute;inset:0;display:grid;place-items:center;font-size:120px;color:#b8914f;opacity:.55;letter-spacing:40px;writing-mode:vertical-rl}
+.door.l{transform-origin:left}.door.r{transform-origin:right}
+.slide.on .door.l{animation:openL 2.4s var(--ease) .5s both}
+.slide.on .door.r{animation:openR 2.4s var(--ease) .5s both}
+@keyframes openL{75%{opacity:1}to{transform:rotateY(-100deg);opacity:0}}
+@keyframes openR{75%{opacity:1}to{transform:rotateY(100deg);opacity:0}}
+.glow{position:absolute;inset:0;background:radial-gradient(40% 50% at 50% 50%,rgba(255,214,140,.55),transparent 70%)}
+.slide.on .glow{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+.title-wrap{position:absolute;inset:0;display:grid;place-items:center;text-align:center;align-content:center;gap:24px}
+.title-wrap h1{font-size:128px;color:var(--gold);text-shadow:0 0 60px rgba(232,204,141,.45)}
+.students{display:inline-flex;gap:28px;align-items:center;font-size:38px;padding:18px 40px;border:2px solid var(--gold2);border-radius:999px;background:rgba(13,10,8,.6)}
+.students b{color:var(--gold)}
+
+/* film acts */
+.act-num{font:700 220px/1 "Reem Kufi";color:transparent;-webkit-text-stroke:3px rgba(232,204,141,.5);position:absolute;top:40px;left:90px}
+.quote{font:700 64px/1.3 "Reem Kufi";color:#fff;background:rgba(192,83,47,.85);display:inline-block;padding:12px 34px;border-radius:18px;transform:rotate(-2deg)}
+.beats{list-style:none;padding:0;display:grid;gap:18px;font-size:36px;max-width:820px}
+.beats li{display:flex;gap:18px;align-items:baseline}
+.beats li::before{content:"𓂀";color:var(--gold);font-size:30px}
+.frames{position:absolute;left:100px;bottom:100px;display:flex;gap:28px;perspective:1600px}
+.frame{width:470px;aspect-ratio:16/9;border-radius:18px;background-size:cover;background-position:center;border:3px solid rgba(232,204,141,.6);box-shadow:0 30px 80px rgba(0,0,0,.7);transition:transform .5s}
+.frame:hover{transform:translateY(-14px) scale(1.04)}
+.frame.tilt{transform:rotateY(18deg)}
+
+/* film ring */
+.ring-wrap{position:absolute;left:50%;top:50%;width:0;height:0;perspective:2400px}
+.ring{position:absolute;transform-style:preserve-3d;animation:spin 46s linear infinite}
+.ring .frame{position:absolute;width:360px;left:-180px;top:-101px;backface-visibility:visible}
+@keyframes spin{from{transform:translateZ(-700px) rotateX(-10deg) rotateY(0)}to{transform:translateZ(-700px) rotateX(-10deg) rotateY(-360deg)}}
+.stats{display:flex;gap:40px;justify-content:center}
+.stat{text-align:center;min-width:240px}
+.stat b{display:block;font:700 120px/1 "Reem Kufi";color:var(--gold)}
+.stat span{font-size:32px;color:var(--mute)}
+
+/* devices */
+.laptop{position:absolute;width:1100px;left:90px;top:170px;transform:perspective(2000px) rotateY(22deg) rotateX(6deg);transform-style:preserve-3d}
+.slide.on .laptop{animation:laptopIn 1.6s var(--ease) .6s both, float 6s ease-in-out 2.4s infinite}
+@keyframes laptopIn{from{opacity:0;transform:perspective(2000px) rotateY(80deg) rotateX(20deg) translateZ(-600px)}}
+@keyframes float{50%{translate:0 -18px}}
+.screen{border:22px solid #1c1714;border-bottom-width:34px;border-radius:26px;overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.8),0 0 0 2px #3a3028}
+.screen img{display:block;width:100%}
+.base{height:26px;margin:0 -70px;background:linear-gradient(#3a3028,#15110e);border-radius:0 0 40px 40px}
+.phone{position:absolute;width:330px;left:1000px;top:340px;border:14px solid #1c1714;border-radius:50px;overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.8),0 0 0 2px #3a3028;transform:rotate(-6deg)}
+.slide.on .phone{animation:phoneIn 1.3s var(--ease) 1.3s both, float 5s ease-in-out 2.8s infinite}
+@keyframes phoneIn{from{opacity:0;transform:translateY(400px) rotate(20deg)}}
+.phone img{display:block;width:100%}
+.side{position:absolute;right:120px;top:170px;width:560px}
+
+/* fanned cards */
+.fan{position:absolute;left:80px;top:150px;width:1120px;height:800px;perspective:2000px}
+.card{position:absolute;width:760px;border-radius:20px;overflow:hidden;border:3px solid rgba(232,204,141,.55);box-shadow:0 40px 90px rgba(0,0,0,.75);transition:transform .6s var(--ease),z-index 0s}
+.card img{display:block;width:100%}
+.card .cap{position:absolute;bottom:0;inset-inline:0;padding:14px 22px;font:700 30px "Reem Kufi";background:linear-gradient(0deg,rgba(13,10,8,.95),transparent);color:var(--gold)}
+.slide.on .card{animation:cardIn 1.2s var(--ease) both}
+.c1{left:0;top:20px;transform:rotateY(25deg) rotateZ(-6deg) translateZ(-120px);animation-delay:.7s!important;z-index:1}
+.c2{left:190px;top:170px;transform:rotateY(18deg) rotateZ(-1deg) translateZ(0);animation-delay:.95s!important;z-index:2}
+.c3{left:380px;top:320px;transform:rotateY(10deg) rotateZ(4deg) translateZ(120px);animation-delay:1.2s!important;z-index:3}
+.card:hover{transform:translateZ(260px) rotateY(0) rotateZ(0)!important;z-index:9}
+@keyframes cardIn{from{opacity:0;transform:translateX(-900px) rotateY(80deg)}}
+
+/* hotspots */
+.hot{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(232,204,141,.7)}
+.slide.on .hot{animation:ping 1.8s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 36px rgba(232,204,141,0)}}
+
+/* artifacts mosaic */
+.mosaic{position:absolute;left:90px;top:130px;width:1000px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1600px}
+.tile{aspect-ratio:1;border-radius:18px;background:#f4efe6 center/contain no-repeat;border:3px solid rgba(232,204,141,.4);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.slide.on .tile{animation:tileIn .9s var(--ease) both}
+@keyframes tileIn{from{opacity:0;transform:rotateY(180deg) scale(.6)}}
+.badge{display:inline-flex;align-items:center;gap:14px;font:700 34px "Reem Kufi";padding:12px 28px;border-radius:14px;border:2px solid var(--gold2);color:var(--gold)}
+
+/* challenge */
+.qr{background:#fff;border-radius:28px;padding:26px;box-shadow:0 0 0 6px var(--gold2),0 0 80px rgba(232,204,141,.45)}
+.qr img{display:block;width:100%}
+.slide.on .qr{animation:zoom 1s var(--ease) .8s both,qrPulse 2.4s ease-in-out 2s infinite}
+@keyframes qrPulse{50%{box-shadow:0 0 0 10px var(--gold),0 0 140px rgba(232,204,141,.7)}}
+.link{font:600 34px/1.3 "IBM Plex Sans Arabic";direction:ltr;color:var(--gold);word-break:break-all}
+.steps{list-style:none;padding:0;display:grid;gap:22px;font-size:38px}
+.steps li{display:flex;gap:22px;align-items:center}
+.steps i{flex:none;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font:700 40px "Reem Kufi";font-style:normal;background:var(--gold);color:#1b1309}
+.ladder{display:grid;gap:12px}
+.rung{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:28px;padding:12px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(232,204,141,.25)}
+.rung b{font-family:"Reem Kufi";color:var(--gold);font-size:31px}
+.rung span{color:var(--mute);font-size:24px}
+.rung.top{background:linear-gradient(90deg,rgba(232,204,141,.35),rgba(232,204,141,.08));border-color:var(--gold)}
+.timer{font:700 150px/1 "Reem Kufi";color:var(--gold);direction:ltr;text-align:center;cursor:pointer;text-shadow:0 0 40px rgba(232,204,141,.4);user-select:none}
+.timer.done{color:var(--carn);animation:shake .5s 6}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.tbtn{font:600 28px "IBM Plex Sans Arabic";padding:14px 30px;border-radius:999px;border:2px solid var(--gold2);background:transparent;color:var(--gold);cursor:pointer}
+.tbtn:hover{background:rgba(232,204,141,.12)}
+
+/* chrome */
+#bar{position:fixed;bottom:0;right:0;height:5px;background:linear-gradient(270deg,var(--gold),var(--gold2));z-index:5;transition:width .8s var(--ease)}
+#count{position:fixed;bottom:16px;left:22px;z-index:5;font:500 16px "IBM Plex Sans Arabic";color:var(--mute);direction:ltr}
+#notes{position:fixed;inset:auto 0 0 0;z-index:6;max-height:42vh;overflow:auto;background:rgba(13,10,8,.96);border-top:2px solid var(--gold2);padding:18px 26px 26px;font-size:20px;line-height:1.7;transform:translateY(105%);transition:transform .4s var(--ease)}
+#notes.show{transform:none}
+#notes h4{font:700 22px "Reem Kufi";color:var(--gold);margin-bottom:6px}
+#notes ul{padding-inline-start:22px}
+#help{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:7;background:rgba(13,10,8,.9);border:1px solid var(--gold2);border-radius:999px;padding:10px 22px;font-size:16px;color:var(--mute);transition:opacity .6s;white-space:nowrap}
+#help b{color:var(--gold)}
+aside.notes{display:none}
+.nav{position:fixed;top:50%;z-index:5;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:1px solid rgba(232,204,141,.35);background:rgba(13,10,8,.5);color:var(--gold);font-size:26px;cursor:pointer;opacity:.25;transition:opacity .3s}
+.nav:hover{opacity:1}
+#prev{right:14px}#next{left:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas>
+<div id="view"><div id="stage">
+
+<!-- 1 · Title -->
+<section class="slide" data-tr="portal" data-title="الافتتاح">
+  <div class="bg kb" style="background-image:url(img/f06-opens.jpg);filter:brightness(.8) saturate(1.15)"></div>
+  <div class="shade b"></div>
+  <div class="glow"></div>
+  <div class="title-wrap" style="align-content:end;padding-bottom:110px">
+    <div class="latin a blurin" style="font-size:40px;--d:1.4s">EGYPT THROUGH TIME</div>
+    <h1 class="a zoom" style="--d:1.6s">بوابة الزمن إلى مصر القديمة</h1>
+    <p class="big a" style="--d:2s">بنت من قاهرة النهارده… وبوابة بتاخدها 3000 سنة لورا</p>
+    <div class="a flipx" style="--d:2.4s"><span class="students"><span class="mute">عمل الطلاب</span><b>شروق السيد</b><span class="gold">𓋹</span><b>حبيبة هشام</b></span></div>
+  </div>
+  <div class="gate"><div class="door l"></div><div class="door r"></div></div>
+  <aside class="notes"><ul>
+    <li>الصورة دي من الفيلم بتاعنا: لحظة ما البوابة بتتفتح. سيبي البابين يتفتحوا الأول وبعدين اتكلمي.</li>
+    <li>ابدئي بسؤال: «لو لقيتوا باب قديم في شارع منسي… هتفتحوه؟» واستني الإجابات.</li>
+    <li>عرّفي بنفسك وبحبيبة: إحنا عملنا موقع بيدخلك مصر القديمة كأنك جوّه فيلم.</li>
+    <li>قولي إن العرض قصير، وفي آخره تحدي ولعب على الموبايل، فخلّوا موبايلاتكم جنبكم.</li>
+  </ul></aside>
+</section>
+
+<!-- 2 · The story -->
+<section class="slide" data-tr="cube" data-title="السيناريو">
+  <div class="bg kb" style="background-image:url(img/f02-headphones.jpg)"></div>
+  <div class="shade"></div>
+  <div class="pad" style="right:120px;left:auto;width:900px">
+    <div class="eyebrow a">نبدأ بالحكاية · سيناريو الفيلم</div>
+    <h2 class="a" style="--d:.15s">«بوابة الزمن»</h2>
+    <p class="big a" style="--d:.35s;margin-top:30px">بنت من قاهرة النهارده، سماعات في ودانها وموبايل في إيدها، بتدخل شارع منسي… وتلاقي بوابة فرعونية مستنياها.</p>
+    <div class="a left" style="--d:.7s;margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">
+      <span class="badge">63 لقطة</span><span class="badge">6:40 دقيقة</span><span class="badge">3D بالكامل</span>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>الفيلم هو «الباب» اللي بيدخلنا الموقع، وعشان كده بنبدأ بيه.</li>
+    <li>البطلة شبهنا: عايشة في المدينة ومشغولة بالموبايل، وفجأة بتقابل التاريخ.</li>
+    <li>كل الفيلم معمول 3D بالكود جوّه المشروع: 63 لقطة في حوالي 7 دقايق.</li>
+  </ul></aside>
+</section>
+
+<!-- 3 · Act 1 -->
+<section class="slide" data-tr="flip" data-title="المشهد الأول">
+  <div class="bg kb" style="background-image:url(img/f04-gate.jpg);filter:brightness(.7)"></div>
+  <div class="shade"></div>
+  <div class="act-num a blurin">١</div>
+  <div class="pad" style="right:120px;left:auto;width:860px">
+    <div class="eyebrow a">المشهد الأول · الحاضر</div>
+    <h2 class="a" style="--d:.1s">مدينة… وشارع منسي</h2>
+    <ul class="beats" style="margin-top:34px">
+      <li class="a right" style="--d:.3s">زحمة المدينة والموسيقى في السماعة</li>
+      <li class="a right" style="--d:.45s">الإشارة بتقطع… وصفير ريح</li>
+      <li class="a right" style="--d:.6s">بوابة قديمة تحت التراب، ونقوش بتنوّر</li>
+    </ul>
+    <div class="a drop" style="--d:1s;margin-top:44px"><span class="quote">«إيه ده؟!»</span></div>
+  </div>
+  <div class="frames">
+    <div class="frame tilt a flip" style="--d:.5s;background-image:url(img/f01-city.jpg)"></div>
+    <div class="frame tilt a flip" style="--d:.7s;background-image:url(img/f05-title.jpg)"></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>أول دقيقة: مدينة حديثة وهادية، عشان نحس بالفرق لما نروح مصر القديمة.</li>
+    <li>السماعة بتقطع = العالم الحديث بيبعد.</li>
+    <li>اسم الموقع بيظهر محفور على البوابة نفسها.</li>
+  </ul></aside>
+</section>
+
+<!-- 4 · Act 2 -->
+<section class="slide" data-tr="portal" data-title="المشهد الثاني">
+  <div class="bg kb" style="background-image:url(img/f07-ancient.jpg)"></div>
+  <div class="shade"></div>
+  <div class="act-num a blurin">٢</div>
+  <div class="pad" style="right:120px;left:auto;width:860px">
+    <div class="eyebrow a">المشهد الثاني · العبور</div>
+    <h2 class="a" style="--d:.1s">البوابة بتتفتح</h2>
+    <ul class="beats" style="margin-top:34px">
+      <li class="a right" style="--d:.3s">نور… ونفق الزمن</li>
+      <li class="a right" style="--d:.45s">شارع مصري قديم، والنيل والمراكب</li>
+      <li class="a right" style="--d:.6s">«عدسة الزمن» بتحلّل الفخار والأعمدة</li>
+    </ul>
+    <div class="a drop" style="--d:1s;margin-top:44px"><span class="quote">«هو أنا فين؟!»</span></div>
+  </div>
+  <div class="frames">
+    <div class="frame tilt a flip" style="--d:.5s;background-image:url(img/f08-nile.jpg)"></div>
+    <div class="frame tilt a flip" style="--d:.7s;background-image:url(img/f09-scan.jpg)"></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>لحظة فتح البوابة هي نفس فكرة الصفحة الرئيسية في الموقع.</li>
+    <li>«عدسة الزمن» زي الذكاء الاصطناعي: بتتعرف على القطع وتقول نسبة ثقتها (72٪).</li>
+    <li>بننبّه إن الحاجات اللي مش متأكدين منها بنقول عليها «غير مؤكد»، زي الموقع بالظبط.</li>
+  </ul></aside>
+</section>
+
+<!-- 5 · Act 3 -->
+<section class="slide" data-tr="cube" data-title="المشهد الثالث">
+  <div class="bg kb" style="background-image:url(img/f12-wall.jpg)"></div>
+  <div class="shade"></div>
+  <div class="act-num a blurin">٣</div>
+  <div class="pad" style="right:120px;left:auto;width:860px">
+    <div class="eyebrow a">المشهد الثالث · المعبد</div>
+    <h2 class="a" style="--d:.1s">القلادة والرمز</h2>
+    <ul class="beats" style="margin-top:34px">
+      <li class="a right" style="--d:.3s">بتنقذ طبق الفخراني… وهو يشاور على المعبد</li>
+      <li class="a right" style="--d:.45s">النقوش بتصحى على الحيطة</li>
+      <li class="a right" style="--d:.6s">قلادة ذهب ولازورد وعقيق… نفس رمز البوابة!</li>
+    </ul>
+  </div>
+  <div class="frames">
+    <div class="frame tilt a flip" style="--d:.5s;background-image:url(img/f10-catch.jpg)"></div>
+    <div class="frame tilt a flip" style="--d:.7s;background-image:url(img/f13-necklace.jpg)"></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>القلادة مستوحاة من قطع حقيقية في الموقع، زي صدرية الأميرة سات حتحور يونت.</li>
+    <li>«تطابق الرمز» هو اللحظة اللي بتربط الماضي بالحاضر.</li>
+  </ul></aside>
+</section>
+
+<!-- 6 · Act 4 -->
+<section class="slide" data-tr="zoom" data-title="المشهد الرابع">
+  <div class="bg kb" style="background-image:url(img/f20-reflection.jpg)"></div>
+  <div class="shade"></div>
+  <div class="act-num a blurin">٤</div>
+  <div class="pad" style="right:120px;left:auto;width:860px">
+    <div class="eyebrow a">المشهد الرابع · التحوّل والرجوع</div>
+    <h2 class="a" style="--d:.1s">لبس من 3000 سنة</h2>
+    <ul class="beats" style="margin-top:34px">
+      <li class="a right" style="--d:.3s">النور بيغيّر هدومها لكتان ودهب</li>
+      <li class="a right" style="--d:.45s">تحذير: البوابة بتضعف! وجري بين الأعمدة</li>
+      <li class="a right" style="--d:.6s">ترجع… وانعكاسها لسه فرعوني</li>
+    </ul>
+    <div class="a drop" style="--d:1s;margin-top:44px"><span class="quote">«أنا رجعت… أخيرًا.»</span></div>
+  </div>
+  <div class="frames">
+    <div class="frame tilt a flip" style="--d:.5s;background-image:url(img/f16-outfit.jpg)"></div>
+    <div class="frame tilt a flip" style="--d:.7s;background-image:url(img/f17-warning.jpg)"></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>التحوّل بيوضح فكرة الموقع كلها: الأزياء المصرية القديمة.</li>
+    <li>النهاية مفتوحة: الرمز بينوّر تاني… يعني الرحلة لسه مكملة، وتكمل جوّه الموقع.</li>
+  </ul></aside>
+</section>
+
+<!-- 7 · Film ring -->
+<section class="slide" data-tr="flip" data-title="الفيلم">
+  <div style="position:absolute;top:80px;inset-inline:0;text-align:center">
+    <div class="eyebrow a">الفيلم من جوّه</div>
+    <h2 class="a" style="--d:.1s">كل لقطة مرسومة بالكود</h2>
+  </div>
+  <div class="ring-wrap a zoom" style="--d:.3s"><div class="ring" id="ring"></div></div>
+  <div class="stats" style="position:absolute;bottom:0;inset-inline:0;padding:40px 0 50px;background:linear-gradient(0deg,#0d0a08 55%,transparent)">
+    <div class="stat a flipx" style="--d:.6s"><b data-count="63">63</b><span>لقطة</span></div>
+    <div class="stat a flipx" style="--d:.75s"><b data-count="400">400</b><span>ثانية</span></div>
+    <div class="stat a flipx" style="--d:.9s"><b data-count="6">6</b><span>أماكن</span></div>
+    <div class="stat a flipx" style="--d:1.05s"><b>2</b><span>ترجمة: عربي وإنجليزي</span></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>الأماكن: المدينة، الشارع المنسي، نفق الزمن، الشارع المصري القديم، المعبد، والنهاية.</li>
+    <li>الفيلم معمول بمكتبة Three.js، وليه ترجمة عربي وإنجليزي جوّه الموقع.</li>
+  </ul></aside>
+</section>
+
+<!-- 8 · From film to website -->
+<section class="slide" data-tr="cube" data-title="الموقع">
+  <div class="laptop"><div class="screen"><img src="img/home-open.jpg" alt="الصفحة الرئيسية"></div><div class="base"></div></div>
+  <div class="phone"><img src="img/phone-home.jpg" alt="الموقع على الموبايل"></div>
+  <div class="side">
+    <div class="eyebrow a">من الفيلم للموقع</div>
+    <h2 class="a" style="--d:.1s;font-size:84px">تفتح البوابة… تدخل الموقع</h2>
+    <p class="big a" style="--d:.3s;margin-top:26px;font-size:34px">نفس البوابة في أول صفحة: دوس عليها تتفتح وتدخل المتحف.</p>
+    <p class="big a" style="--d:.5s;margin-top:20px;font-size:34px">شغّال على <b class="gold">الموبايل والتابلت والكمبيوتر</b>، وعربي وإنجليزي.</p>
+  </div>
+  <aside class="notes"><ul>
+    <li>افتحي الموقع لايف لو ينفع ودوسي على البوابة قدامهم.</li>
+    <li>وضّحي إن الموقع عربي أولًا، وفيه زرار للإنجليزي.</li>
+  </ul></aside>
+</section>
+
+<!-- 9 · Museum -->
+<section class="slide" data-tr="portal" data-title="المتحف">
+  <div class="fan">
+    <div class="card c1"><img src="img/museum.jpg" alt=""><div class="cap">المتحف الملكي</div></div>
+    <div class="card c2"><img src="img/room.jpg" alt=""><div class="cap">قاعة الأزياء الملكية</div></div>
+    <div class="card c3"><img src="img/garment.jpg" alt=""><div class="cap">النمس: نقاط تفاعلية على القطعة</div></div>
+  </div>
+  <div class="side" style="top:200px">
+    <div class="eyebrow a">المتحف الافتراضي</div>
+    <h2 class="a" style="--d:.1s;font-size:88px">قطع حقيقية من متاحف العالم</h2>
+    <div class="stats" style="justify-content:flex-start;margin-top:40px;gap:24px">
+      <div class="stat a zoom" style="--d:.4s;min-width:0"><b data-count="12">12</b><span>قاعة</span></div>
+      <div class="stat a zoom" style="--d:.55s;min-width:0"><b data-count="91">91</b><span>قطعة</span></div>
+      <div class="stat a zoom" style="--d:.7s;min-width:0"><b data-count="30">30</b><span>زي وحلية</span></div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>كل قاعة ليها موضوع: الأزياء الملكية، التيجان، التجميل، النسيج، الرموز…</li>
+    <li>في صفحة القطعة نقط بتنوّر: دوسي عليها تشرح كل جزء (زي النمس).</li>
+    <li>حرّكي الماوس على الكروت هنا عشان تكبر.</li>
+  </ul></aside>
+</section>
+
+<!-- 10 · Studio 3D -->
+<section class="slide" data-tr="zoom" data-title="الاستوديو">
+  <div class="a flip" style="--d:.2s;position:absolute;left:110px;top:200px;width:820px;height:600px;border-radius:24px;border:3px solid rgba(232,204,141,.6);box-shadow:0 40px 100px rgba(0,0,0,.8);background:url(img/studio.jpg) -1027px -620px/2200px auto;animation-name:flipin"></div>
+  <div class="pad" style="right:120px;left:auto;width:820px;top:200px">
+    <div class="eyebrow a">استوديو الأزياء ثلاثي الأبعاد</div>
+    <h2 class="a" style="--d:.1s">لبّس المانيكان بنفسك</h2>
+    <ul class="beats" style="margin-top:34px">
+      <li class="a right" style="--d:.3s">اختار العصر: قديمة، وسطى، حديثة</li>
+      <li class="a right" style="--d:.45s">ملكة، أميرة، موسيقية، أو شخص عادي</li>
+      <li class="a right" style="--d:.6s">لفّه 360 درجة، وغيّر الإضاءة</li>
+      <li class="a right" style="--d:.75s">كل قطعة معاها شرح ودرجة يقين</li>
+    </ul>
+  </div>
+  <aside class="notes"><ul>
+    <li>دي أكتر حاجة بتبهر: جربيها لايف ولبّسي الملكة تاج وقلادة.</li>
+    <li>الهدوم مصممة بالكود وبتتحرك مع جسم المانيكان.</li>
+  </ul></aside>
+</section>
+
+<!-- 11 · Games -->
+<section class="slide" data-tr="cube" data-title="الألعاب">
+  <div class="fan" style="left:60px">
+    <div class="card c1"><img src="img/activities.jpg" alt=""><div class="cap">الأنشطة</div></div>
+    <div class="card c2"><img src="img/games.jpg" alt=""><div class="cap">مركز الألعاب</div></div>
+    <div class="card c3"><img src="img/game.jpg" alt=""><div class="cap">خمّن القطعة</div></div>
+  </div>
+  <div class="side" style="top:210px">
+    <div class="eyebrow a">نتعلم وإحنا بنلعب</div>
+    <h2 class="a" style="--d:.1s;font-size:96px"><span data-count="31">31</span> لعبة ونشاط</h2>
+    <p class="big a" style="--d:.3s;margin-top:26px;font-size:34px">سنت، كلمات متقاطعة، الهيروغليفية، ورشة النسيج، المرآة، وصورتك الفرعونية… و7 ألعاب لمراجعة المنهج.</p>
+    <p class="big a" style="--d:.5s;margin-top:20px;font-size:34px">وفي <b class="gold">جعارين مستخبية</b> في الموقع كله!</p>
+  </div>
+  <aside class="notes"><ul>
+    <li>كل الأسئلة من القطع الحقيقية، وبتتغير كل مرة.</li>
+    <li>لمّحي للجعارين المستخبية: «اللي يلاقيهم ياخد نقط زيادة»… ده تمهيد للتحدي.</li>
+  </ul></aside>
+</section>
+
+<!-- 12 · Real sources -->
+<section class="slide" data-tr="flip" data-title="المصادر">
+  <div class="mosaic" id="mosaic"></div>
+  <div class="side" style="top:220px">
+    <div class="eyebrow a">صور حقيقية ومصادر واضحة</div>
+    <h2 class="a" style="--d:.1s;font-size:96px"><span data-count="95">95</span> صورة قطعة أثرية</h2>
+    <p class="big a" style="--d:.3s;margin-top:26px;font-size:34px">من <b class="gold">متحف كليفلاند</b> و<b class="gold">متحف المتروبوليتان</b>، كلها بترخيص مفتوح CC0.</p>
+    <p class="big a" style="--d:.5s;margin-top:20px;font-size:34px">ومع كل صورة: اسم القطعة ورقمها ورابطها في المتحف.</p>
+  </div>
+  <aside class="notes"><ul>
+    <li>مهم نقول إننا محترمين الحقوق: كل الصور مسموح استخدامها.</li>
+    <li>عملنا تقرير Word بكل الصور ومصادرها لو حد عايز يراجع.</li>
+  </ul></aside>
+</section>
+
+<!-- 13 · Challenge -->
+<section class="slide" data-tr="portal" data-title="التحدي">
+  <div class="glow"></div>
+  <div style="position:absolute;right:110px;top:80px;width:620px;display:grid;gap:26px">
+    <div class="eyebrow a" style="margin:0">دوركم!</div>
+    <h2 class="a" style="--d:.1s;font-size:92px">تحدي بوابة الزمن</h2>
+    <ol class="steps">
+      <li class="a right" style="--d:.3s"><i>1</i>امسح الكود</li>
+      <li class="a right" style="--d:.45s"><i>2</i>العب في «مركز الألعاب» ودوّر على الجعارين</li>
+      <li class="a right" style="--d:.6s"><i>3</i>دوس «لقبي وابعت تقدّمي» وابعته لنا</li>
+    </ol>
+  </div>
+  <div style="position:absolute;left:760px;top:110px;width:420px;display:grid;gap:22px;justify-items:center">
+    <div class="qr"><img src="img/qr.svg" alt="QR code للموقع"></div>
+    <div class="link a" style="--d:1.2s;text-align:center;font-size:27px">shroukelsayed336-arch.github.io/<br>egypt-through-time</div>
+    <div class="timer" id="timer" title="اضغط للبدء أو الإيقاف">05:00</div>
+    <div style="display:flex;gap:12px"><button class="tbtn" id="tStart" type="button">ابدأ العدّ</button><button class="tbtn" id="tReset" type="button">من الأول</button></div>
+  </div>
+  <div style="position:absolute;left:90px;top:130px;width:600px">
+    <div class="eyebrow a" style="--d:.2s">الألقاب… اختار مصيرك</div>
+    <div class="ladder" id="ladder"></div>
+  </div>
+  <aside class="notes"><ul>
+    <li>اطلبي من الكل يطلّع موبايله ويمسح الكود. استني لحد ما أغلبهم يدخل.</li>
+    <li>دوسي «ابدأ العدّ» (5 دقايق). ولما الوقت يخلص، الأرقام هتهتز.</li>
+    <li>اقري الألقاب بصوت عالي وبهزار: «محدش عايز يبقى مومياء نايمة!»</li>
+    <li>الكل يبعت تقدمه على واتساب، واللي عنده أعلى نقط ياخد لقب «فرعون الزمن» ويصقفوله.</li>
+    <li>الموقع بيشتغل على أي موبايل، ومحتاج إنترنت بس.</li>
+  </ul></aside>
+</section>
+
+<!-- 14 · Thanks -->
+<section class="slide" data-tr="zoom" data-title="شكرًا">
+  <div class="bg kb" style="background-image:url(img/f21-glow.jpg);filter:brightness(.28) saturate(.8)"></div>
+  <div class="glow"></div>
+  <div class="title-wrap">
+    <h1 class="a zoom" style="font-size:180px">شكرًا</h1>
+    <p class="big a" style="--d:.3s">الرحلة مكمّلة… البوابة مفتوحة طول الوقت</p>
+    <div class="a flipx" style="--d:.6s"><span class="students"><span class="mute">عمل الطلاب</span><b>شروق السيد</b><span class="gold">𓋹</span><b>حبيبة هشام</b></span></div>
+    <div class="a" style="--d:.9s;display:flex;gap:30px;align-items:center;justify-content:center">
+      <div class="qr" style="width:220px;padding:14px;animation:none"><img src="img/qr.svg" alt="QR code للموقع"></div>
+      <div class="link" style="text-align:start">shroukelsayed336-arch.github.io<br>/egypt-through-time</div>
+    </div>
+  </div>
+  <aside class="notes"><ul>
+    <li>أعلني الفايز في التحدي واطلبي تصقيف له.</li>
+    <li>اشكري الحضور، وقولي إن الموقع متاح دايمًا بنفس الكود.</li>
+    <li>افتحي باب الأسئلة.</li>
+  </ul></aside>
+</section>
+
+</div></div>
+
+<div id="bar"></div>
+<div id="count"></div>
+<button class="nav" id="prev" type="button" aria-label="السابق">›</button>
+<button class="nav" id="next" type="button" aria-label="التالي">‹</button>
+<div id="help">← → للتنقل · <b>N</b> ملاحظات الشرح · <b>F</b> ملء الشاشة · <b>P</b> شاشة المقدّم</div>
+<div id="notes" aria-live="polite"></div>
+
+<script>
+{
+const stage = document.getElementById('stage'), slides = [...document.querySelectorAll('.slide')];
+const presenter = new URLSearchParams(location.search).has('presenter');
+let i = 0, busy = false;
+const ch = 'BroadcastChannel' in window ? new BroadcastChannel('ett-deck') : null;
+
+/* fit 1920×1080 into the window */
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+/* film ring */
+const frames = ['f01-city','f02-headphones','f04-gate','f05-title','f06-opens','f07-ancient','f08-nile','f09-scan','f10-catch','f11-temple','f12-wall','f13-necklace','f14-match','f16-outfit','f17-warning','f18-run','f20-reflection','f21-glow'];
+const ring = document.getElementById('ring'), R = 1000;
+ring.innerHTML = frames.map((f, k) => `<div class="frame" style="background-image:url(img/${f}.jpg);transform:rotateY(${k * 360 / frames.length}deg) translateZ(${R}px)"></div>`).join('');
+
+/* artifacts */
+const arts = ['met-16-1-3','cma-1961-417','cma-1976-4','met-29-3-2','cma-1952-513','met-16-1-6','cma-1979-2','cma-1984-36','cma-1921-1032','met-16-1-5','cma-1960-56','cma-1914-575'];
+document.getElementById('mosaic').innerHTML = arts.map((a, k) => `<div class="tile" style="background-image:url(img/art/${a}-sm.webp);animation-delay:${.7 + k * .08}s"></div>`).join('');
+
+/* challenge ladder (same titles as the site) */
+const ranks = [['مومياء لسه صاحية من النوم','0'],['سائح تايه جنب الهرم','30+'],['تلميذ في مدرسة الكتبة','120+'],['حارس المعبد','260+'],['كاهن آمون الأعظم','450+'],['فرعون الزمن شخصيًا','700+']].reverse();
+document.getElementById('ladder').innerHTML = ranks.map(([n, p], k) => `<div class="rung a left ${k ? '' : 'top'}" style="--d:${.4 + (ranks.length - k) * .12}s"><b>${n}</b><span>${p} نقطة</span></div>`).join('');
+
+/* count-up numbers */
+function countUp(s) {
+  s.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, t0 = performance.now() + 900, dur = 1400;
+    const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = 0; requestAnimationFrame(step);
+  });
+}
+
+/* 3D transitions */
+const D = 1150, E = 'cubic-bezier(.7,0,.2,1)';
+function tr(type, dir) {
+  const h = 960, v = 540;
+  switch (type) {
+    case 'cube': return [
+      [{ transform: `translateZ(-${h}px) rotateY(0) translateZ(${h}px)` }, { transform: `translateZ(-${h}px) rotateY(${-90 * dir}deg) translateZ(${h}px)`, filter: 'brightness(.3)' }],
+      [{ transform: `translateZ(-${h}px) rotateY(${90 * dir}deg) translateZ(${h}px)`, filter: 'brightness(.3)' }, { transform: `translateZ(-${h}px) rotateY(0) translateZ(${h}px)`, filter: 'brightness(1)' }]];
+    case 'flip': return [
+      [{ transform: `translateZ(-${v}px) rotateX(0) translateZ(${v}px)` }, { transform: `translateZ(-${v}px) rotateX(${90 * dir}deg) translateZ(${v}px)`, filter: 'brightness(.3)' }],
+      [{ transform: `translateZ(-${v}px) rotateX(${-90 * dir}deg) translateZ(${v}px)`, filter: 'brightness(.3)' }, { transform: `translateZ(-${v}px) rotateX(0) translateZ(${v}px)`, filter: 'brightness(1)' }]];
+    case 'zoom': return [
+      [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(2.6)', opacity: 0, filter: 'blur(14px)' }],
+      [{ transform: 'scale(.35) rotateZ(-8deg)', opacity: 0 }, { transform: 'scale(1) rotateZ(0)', opacity: 1 }]];
+    default: return [ // portal
+      [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(.82) translateZ(-300px)', filter: 'brightness(.15)' }],
+      [{ clipPath: 'circle(0% at 50% 50%)', transform: 'scale(1.25)' }, { clipPath: 'circle(75% at 50% 50%)', transform: 'scale(1)' }]];
+  }
+}
+function show(n, instant) {
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  if (busy || (n === i && !instant)) return;
+  const cur = slides[i], nxt = slides[n], dir = n > i ? 1 : -1;
+  if (instant || cur === nxt) { slides.forEach(s => s.classList.remove('on')); nxt.classList.add('on'); }
+  else {
+    busy = true;
+    const [o, inn] = tr(nxt.dataset.tr, dir);
+    nxt.classList.add('on'); nxt.style.zIndex = 2; cur.style.zIndex = 1;
+    cur.animate(o, { duration: D, easing: E, fill: 'forwards' });
+    const a = nxt.animate(inn, { duration: D, easing: E });
+    a.onfinish = () => { cur.classList.remove('on'); cur.getAnimations().forEach(x => x.cancel()); cur.style.zIndex = nxt.style.zIndex = ''; busy = false; };
+  }
+  i = n; countUp(nxt); ui();
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch {}
+  if (ch && !presenter) ch.postMessage({ i });
+}
+function ui() {
+  document.getElementById('bar').style.width = ((i + 1) / slides.length * 100) + '%';
+  document.getElementById('count').textContent = `${i + 1} / ${slides.length}`;
+  const n = slides[i].querySelector('aside.notes');
+  document.getElementById('notes').innerHTML = `<h4>${i + 1}. ${slides[i].dataset.title} · ملاحظات الشرح</h4>${n ? n.innerHTML : ''}`;
+}
+const next = () => show(i + 1), prev = () => show(i - 1);
+addEventListener('keydown', e => {
+  if (e.target.closest?.('input,textarea')) return;
+  const k = e.key;
+  if (['ArrowLeft', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowRight', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') show(0); else if (k === 'End') show(slides.length - 1);
+  else if (k === 'n' || k === 'N' || k === 'ى') document.getElementById('notes').classList.toggle('show');
+  else if (k === 'f' || k === 'F' || k === 'ب') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+  else if (k === 'p' || k === 'P' || k === 'ح') window.open(location.pathname + '?presenter#' + (i + 1), 'ett-presenter', 'width=1100,height=760');
+});
+document.getElementById('next').onclick = next; document.getElementById('prev').onclick = prev;
+let sx = null;
+addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) dx > 0 ? next() : prev(); sx = null; });
+setTimeout(() => { document.getElementById('help').style.opacity = 0; }, 6000);
+
+/* challenge timer */
+let left = 300, tick = null;
+const tEl = document.getElementById('timer');
+const draw = () => { tEl.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; tEl.classList.toggle('done', left === 0); };
+const toggle = () => {
+  if (tick) { clearInterval(tick); tick = null; document.getElementById('tStart').textContent = 'كمّل العدّ'; return; }
+  if (left === 0) left = 300;
+  document.getElementById('tStart').textContent = 'وقّف';
+  tick = setInterval(() => { left = Math.max(0, left - 1); draw(); if (!left) { clearInterval(tick); tick = null; document.getElementById('tStart').textContent = 'ابدأ العدّ'; } }, 1000);
+};
+tEl.onclick = toggle; document.getElementById('tStart').onclick = toggle;
+document.getElementById('tReset').onclick = () => { clearInterval(tick); tick = null; left = 300; draw(); document.getElementById('tStart').textContent = 'ابدأ العدّ'; };
+
+/* presenter view: notes large, slide small, timer; follows and drives the main window */
+if (presenter) {
+  document.title = 'شاشة المقدّم · بوابة الزمن';
+  document.getElementById('help').remove();
+  const notes = document.getElementById('notes');
+  Object.assign(notes.style, { maxHeight: '58vh', fontSize: '26px', transform: 'none' });
+  document.getElementById('view').style.inset = '0 0 58vh 0';
+  const clock = document.createElement('div');
+  Object.assign(clock.style, { position: 'fixed', top: '12px', left: '20px', zIndex: 8, font: '700 34px Reem Kufi', color: '#e8cc8d', direction: 'ltr' });
+  document.body.appendChild(clock);
+  const t0 = Date.now();
+  setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000);
+  const fitP = () => { const s = Math.min(innerWidth / 1920, innerHeight * .42 / 1080); stage.style.transform = `translate(-50%,-50%) scale(${s})`; };
+  removeEventListener('resize', fit); addEventListener('resize', fitP); fitP();
+  if (ch) ch.onmessage = e => show(e.data.i, true);
+  const send = n => ch && ch.postMessage({ go: n });
+  // keys in the presenter move the main window too
+  addEventListener('keydown', () => setTimeout(() => send(i), 0));
+  document.getElementById('next').addEventListener('click', () => setTimeout(() => send(i), 0));
+  document.getElementById('prev').addEventListener('click', () => setTimeout(() => send(i), 0));
+} else if (ch) ch.onmessage = e => { if (typeof e.data.go === 'number') show(e.data.go); };
+
+/* gold dust */
+const cv = document.getElementById('dust'), cx = cv.getContext('2d');
+let P = [];
+function size() { cv.width = innerWidth; cv.height = innerHeight; P = Array.from({ length: Math.round(innerWidth / 14) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 2 + .4, s: Math.random() * .4 + .1, o: Math.random() * .6 + .2 })); }
+size(); addEventListener('resize', size);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  for (const p of P) { p.y -= p.s; p.x += Math.sin(p.y / 60) * .3; if (p.y < -5) { p.y = cv.height + 5; p.x = Math.random() * cv.width; } cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fillStyle = `rgba(232,204,141,${p.o})`; cx.fill(); }
+  if (!still) requestAnimationFrame(loop);
+})();
+
+const start = parseInt(location.hash.slice(1)) - 1;
+i = start > 0 && start < slides.length ? start : 0;
+show(i, true);
+}
+</script>
+</body>
+</html>
