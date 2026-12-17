@@ -56,6 +56,9 @@ p.big{font-size:40px;line-height:1.6;color:var(--ink)}
 .glow{position:absolute;inset:0;background:radial-gradient(40% 50% at 50% 50%,rgba(255,214,140,.55),transparent 70%)}
 .slide.on .glow{animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.5}}
+.story{position:absolute;inset:0;display:grid;align-content:center;gap:26px;padding:0 200px;text-align:center;justify-items:center}
+.story p{font-size:40px;line-height:1.6;max-width:1400px}
+.story p b{color:var(--gold);font-weight:600}
 .title-wrap{position:absolute;inset:0;display:grid;place-items:center;text-align:center;align-content:center;gap:24px}
 .title-wrap h1{font-size:128px;color:var(--gold);text-shadow:0 0 60px rgba(232,204,141,.45)}
 .students{display:inline-flex;gap:28px;align-items:center;font-size:38px;padding:18px 40px;border:2px solid var(--gold2);border-radius:999px;background:rgba(13,10,8,.6)}
@@ -160,147 +163,28 @@ aside.notes{display:none}
 <canvas id="dust"></canvas>
 <div id="view"><div id="stage">
 
-<!-- 1 · Title -->
-<section class="slide" data-tr="portal" data-title="الافتتاح">
-  <div class="bg kb" style="background-image:url(img/f06-opens.jpg);filter:brightness(.8) saturate(1.15)"></div>
-  <div class="shade b"></div>
-  <div class="glow"></div>
-  <div class="title-wrap" style="align-content:end;padding-bottom:110px">
-    <div class="latin a blurin" style="font-size:40px;--d:1.4s">EGYPT THROUGH TIME</div>
-    <h1 class="a zoom" style="--d:1.6s">بوابة الزمن إلى مصر القديمة</h1>
-    <p class="big a" style="--d:2s">بنت من قاهرة النهارده… وبوابة بتاخدها 3000 سنة لورا</p>
-    <div class="a flipx" style="--d:2.4s"><span class="students"><span class="mute">عمل الطلاب</span><b>شروق السيد</b><span class="gold">𓋹</span><b>حبيبة هشام</b></span></div>
+<!-- 1 · The story (text only) -->
+<section class="slide" data-tr="portal" data-title="القصة">
+  <div class="bg kb" style="background-image:url(img/f06-opens.jpg);filter:brightness(.28) blur(3px)"></div>
+  <div class="glow" style="opacity:.35"></div>
+  <div class="story">
+    <div class="latin a blurin" style="font-size:30px">EGYPT THROUGH TIME</div>
+    <h2 class="a zoom" style="--d:.15s;font-size:88px">بوابة الزمن · الحكاية</h2>
+    <p class="a right" style="--d:.5s">بنت من قاهرة النهارده، سماعات في ودانها وموبايل في إيدها، بتدخل شارع منسي… وتلاقي <b>بوابة فرعونية قديمة</b>.</p>
+    <p class="a right" style="--d:.8s">البوابة بتتفتح وتاخدها <b>3000 سنة لورا</b>: شارع مصري قديم، والنيل والمراكب، و«عدسة الزمن» بتحلّل كل حاجة حواليها.</p>
+    <p class="a right" style="--d:1.1s">في المعبد بتلاقي <b>قلادة عليها نفس رمز البوابة</b>… تلبسها، فتتحوّل هدومها لكتان ودهب.</p>
+    <p class="a right" style="--d:1.4s">البوابة بتضعف، فتجري وترجع للحاضر… بس <b>انعكاسها في الإزاز لسه فرعوني</b>، والرمز بينوّر من تاني.</p>
+    <div class="a flipx" style="--d:1.9s;margin-top:10px"><span class="students" style="font-size:30px;padding:12px 32px"><span class="mute">عمل الطلاب</span><b>شروق السيد</b><span class="gold">𓋹</span><b>حبيبة هشام</b></span></div>
   </div>
-  <div class="gate"><div class="door l"></div><div class="door r"></div></div>
   <aside class="notes"><ul>
-    <li>الصورة دي من الفيلم بتاعنا: لحظة ما البوابة بتتفتح. سيبي البابين يتفتحوا الأول وبعدين اتكلمي.</li>
-    <li>ابدئي بسؤال: «لو لقيتوا باب قديم في شارع منسي… هتفتحوه؟» واستني الإجابات.</li>
-    <li>عرّفي بنفسك وبحبيبة: إحنا عملنا موقع بيدخلك مصر القديمة كأنك جوّه فيلم.</li>
-    <li>قولي إن العرض قصير، وفي آخره تحدي ولعب على الموبايل، فخلّوا موبايلاتكم جنبكم.</li>
+    <li>الكلام مكتوب على الشاشة، وانتِ تشرحي الخلفية والفكرة بكلامك.</li>
+    <li>الفكرة: نخلي التاريخ مغامرة نعيشها بدل ما نحفظها.</li>
+    <li>الفيلم معمول 3D بالكود: 63 لقطة في حوالي 7 دقايق، وهو «الباب» اللي بيدخلنا الموقع.</li>
+    <li>بعد القصة على طول: ننتقل للفيلم من جوّه، وبعدين الموقع.</li>
   </ul></aside>
 </section>
 
-<!-- 2 · The story -->
-<section class="slide" data-tr="cube" data-title="السيناريو">
-  <div class="bg kb" style="background-image:url(img/f02-headphones.jpg)"></div>
-  <div class="shade"></div>
-  <div class="pad" style="right:120px;left:auto;width:900px">
-    <div class="eyebrow a">نبدأ بالحكاية · سيناريو الفيلم</div>
-    <h2 class="a" style="--d:.15s">«بوابة الزمن»</h2>
-    <p class="big a" style="--d:.35s;margin-top:30px">بنت من قاهرة النهارده، سماعات في ودانها وموبايل في إيدها، بتدخل شارع منسي… وتلاقي بوابة فرعونية مستنياها.</p>
-    <div class="a left" style="--d:.7s;margin-top:40px;display:flex;gap:20px;flex-wrap:wrap">
-      <span class="badge">63 لقطة</span><span class="badge">6:40 دقيقة</span><span class="badge">3D بالكامل</span>
-    </div>
-  </div>
-  <aside class="notes"><ul>
-    <li>الفيلم هو «الباب» اللي بيدخلنا الموقع، وعشان كده بنبدأ بيه.</li>
-    <li>البطلة شبهنا: عايشة في المدينة ومشغولة بالموبايل، وفجأة بتقابل التاريخ.</li>
-    <li>كل الفيلم معمول 3D بالكود جوّه المشروع: 63 لقطة في حوالي 7 دقايق.</li>
-  </ul></aside>
-</section>
-
-<!-- 3 · Act 1 -->
-<section class="slide" data-tr="flip" data-title="المشهد الأول">
-  <div class="bg kb" style="background-image:url(img/f04-gate.jpg);filter:brightness(.7)"></div>
-  <div class="shade"></div>
-  <div class="act-num a blurin">١</div>
-  <div class="pad" style="right:120px;left:auto;width:860px">
-    <div class="eyebrow a">المشهد الأول · الحاضر</div>
-    <h2 class="a" style="--d:.1s">مدينة… وشارع منسي</h2>
-    <ul class="beats" style="margin-top:34px">
-      <li class="a right" style="--d:.3s">زحمة المدينة والموسيقى في السماعة</li>
-      <li class="a right" style="--d:.45s">الإشارة بتقطع… وصفير ريح</li>
-      <li class="a right" style="--d:.6s">بوابة قديمة تحت التراب، ونقوش بتنوّر</li>
-    </ul>
-    <div class="a drop" style="--d:1s;margin-top:44px"><span class="quote">«إيه ده؟!»</span></div>
-  </div>
-  <div class="frames">
-    <div class="frame tilt a flip" style="--d:.5s;background-image:url(img/f01-city.jpg)"></div>
-    <div class="frame tilt a flip" style="--d:.7s;background-image:url(img/f05-title.jpg)"></div>
-  </div>
-  <aside class="notes"><ul>
-    <li>أول دقيقة: مدينة حديثة وهادية، عشان نحس بالفرق لما نروح مصر القديمة.</li>
-    <li>السماعة بتقطع = العالم الحديث بيبعد.</li>
-    <li>اسم الموقع بيظهر محفور على البوابة نفسها.</li>
-  </ul></aside>
-</section>
-
-<!-- 4 · Act 2 -->
-<section class="slide" data-tr="portal" data-title="المشهد الثاني">
-  <div class="bg kb" style="background-image:url(img/f07-ancient.jpg)"></div>
-  <div class="shade"></div>
-  <div class="act-num a blurin">٢</div>
-  <div class="pad" style="right:120px;left:auto;width:860px">
-    <div class="eyebrow a">المشهد الثاني · العبور</div>
-    <h2 class="a" style="--d:.1s">البوابة بتتفتح</h2>
-    <ul class="beats" style="margin-top:34px">
-      <li class="a right" style="--d:.3s">نور… ونفق الزمن</li>
-      <li class="a right" style="--d:.45s">شارع مصري قديم، والنيل والمراكب</li>
-      <li class="a right" style="--d:.6s">«عدسة الزمن» بتحلّل الفخار والأعمدة</li>
-    </ul>
-    <div class="a drop" style="--d:1s;margin-top:44px"><span class="quote">«هو أنا فين؟!»</span></div>
-  </div>
-  <div class="frames">
-    <div class="frame tilt a flip" style="--d:.5s;background-image:url(img/f08-nile.jpg)"></div>
-    <div class="frame tilt a flip" style="--d:.7s;background-image:url(img/f09-scan.jpg)"></div>
-  </div>
-  <aside class="notes"><ul>
-    <li>لحظة فتح البوابة هي نفس فكرة الصفحة الرئيسية في الموقع.</li>
-    <li>«عدسة الزمن» زي الذكاء الاصطناعي: بتتعرف على القطع وتقول نسبة ثقتها (72٪).</li>
-    <li>بننبّه إن الحاجات اللي مش متأكدين منها بنقول عليها «غير مؤكد»، زي الموقع بالظبط.</li>
-  </ul></aside>
-</section>
-
-<!-- 5 · Act 3 -->
-<section class="slide" data-tr="cube" data-title="المشهد الثالث">
-  <div class="bg kb" style="background-image:url(img/f12-wall.jpg)"></div>
-  <div class="shade"></div>
-  <div class="act-num a blurin">٣</div>
-  <div class="pad" style="right:120px;left:auto;width:860px">
-    <div class="eyebrow a">المشهد الثالث · المعبد</div>
-    <h2 class="a" style="--d:.1s">القلادة والرمز</h2>
-    <ul class="beats" style="margin-top:34px">
-      <li class="a right" style="--d:.3s">بتنقذ طبق الفخراني… وهو يشاور على المعبد</li>
-      <li class="a right" style="--d:.45s">النقوش بتصحى على الحيطة</li>
-      <li class="a right" style="--d:.6s">قلادة ذهب ولازورد وعقيق… نفس رمز البوابة!</li>
-    </ul>
-  </div>
-  <div class="frames">
-    <div class="frame tilt a flip" style="--d:.5s;background-image:url(img/f10-catch.jpg)"></div>
-    <div class="frame tilt a flip" style="--d:.7s;background-image:url(img/f13-necklace.jpg)"></div>
-  </div>
-  <aside class="notes"><ul>
-    <li>القلادة مستوحاة من قطع حقيقية في الموقع، زي صدرية الأميرة سات حتحور يونت.</li>
-    <li>«تطابق الرمز» هو اللحظة اللي بتربط الماضي بالحاضر.</li>
-  </ul></aside>
-</section>
-
-<!-- 6 · Act 4 -->
-<section class="slide" data-tr="zoom" data-title="المشهد الرابع">
-  <div class="bg kb" style="background-image:url(img/f20-reflection.jpg)"></div>
-  <div class="shade"></div>
-  <div class="act-num a blurin">٤</div>
-  <div class="pad" style="right:120px;left:auto;width:860px">
-    <div class="eyebrow a">المشهد الرابع · التحوّل والرجوع</div>
-    <h2 class="a" style="--d:.1s">لبس من 3000 سنة</h2>
-    <ul class="beats" style="margin-top:34px">
-      <li class="a right" style="--d:.3s">النور بيغيّر هدومها لكتان ودهب</li>
-      <li class="a right" style="--d:.45s">تحذير: البوابة بتضعف! وجري بين الأعمدة</li>
-      <li class="a right" style="--d:.6s">ترجع… وانعكاسها لسه فرعوني</li>
-    </ul>
-    <div class="a drop" style="--d:1s;margin-top:44px"><span class="quote">«أنا رجعت… أخيرًا.»</span></div>
-  </div>
-  <div class="frames">
-    <div class="frame tilt a flip" style="--d:.5s;background-image:url(img/f16-outfit.jpg)"></div>
-    <div class="frame tilt a flip" style="--d:.7s;background-image:url(img/f17-warning.jpg)"></div>
-  </div>
-  <aside class="notes"><ul>
-    <li>التحوّل بيوضح فكرة الموقع كلها: الأزياء المصرية القديمة.</li>
-    <li>النهاية مفتوحة: الرمز بينوّر تاني… يعني الرحلة لسه مكملة، وتكمل جوّه الموقع.</li>
-  </ul></aside>
-</section>
-
-<!-- 7 · Film ring -->
+<!-- 2 · Film ring -->
 <section class="slide" data-tr="flip" data-title="الفيلم">
   <div style="position:absolute;top:80px;inset-inline:0;text-align:center">
     <div class="eyebrow a">الفيلم من جوّه</div>
